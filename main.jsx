@@ -18,17 +18,24 @@ import {
   X,
   Pause,
   Play,
-  Plus,
 } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { projects, skills } from "./data";
-import Journey from "./Journey";
+import Figures from "./Figures";
+import Journey, { Certificates } from "./Journey";
 import "@fontsource-variable/manrope";
 import "./style.css";
 gsap.registerPlugin(ScrollTrigger);
 const Stage = lazy(() => import("./Stage"));
-const chapters = ["Intro", "Work", "Journey", "Skills", "Contact"],
+const chapters = [
+    "Intro",
+    "Work",
+    "Journey",
+    "Certificates",
+    "Skills",
+    "Contact",
+  ],
   email = "manavrahuljain@gmail.com";
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const available = !!document.createElement("canvas").getContext("webgl2");
@@ -79,8 +86,6 @@ function Portrait() {
         />
         <circle cx="477" cy="315" r="5" />
       </svg>
-      <Plus className="cross" strokeWidth={1} />
-      <small>FIG. 01 &nbsp; / &nbsp; MJ</small>
     </div>
   );
 }
@@ -97,51 +102,11 @@ function Preview({ p, i, open }) {
       onClick={open}
       onPointerMove={(e) => {
         const r = e.currentTarget.getBoundingClientRect();
+        if (document.body.classList.contains("still")) return;
         set((100 * (e.clientX - r.left)) / r.width);
       }}
     >
-      {img ? (
-        <img src={img} alt={p[0]} />
-      ) : (
-        <svg viewBox="0 0 800 600" aria-hidden="true">
-          {Array.from({ length: 55 }, (_, j) => (
-            <g
-              key={j}
-              transform={
-                "translate(400 300) rotate(" + (j - 27) * (x / 65 + 1) + ")"
-              }
-              stroke="currentColor"
-              fill="none"
-            >
-              {i === 0 ? (
-                <ellipse rx={300 - j * 3} ry={75 + j * 2} />
-              ) : i === 1 ? (
-                <path
-                  d={
-                    "M-410 " +
-                    (j * 5 - 120) +
-                    " Q-150 -400 0 0 T410 " +
-                    (120 - j * 5)
-                  }
-                />
-              ) : i === 2 ? (
-                <rect
-                  x={-240 + j * 3}
-                  y={-155 + j * 2}
-                  width={480 - 6 * j}
-                  height={310 - j * 4}
-                  rx="20"
-                />
-              ) : (
-                <path
-                  transform={"scale(" + (1 - j / 75) + ")"}
-                  d="M-72 -245H72V-72H245V72H72V245H-72V72H-245V-72H-72Z"
-                />
-              )}
-            </g>
-          ))}
-        </svg>
-      )}
+      {img ? <img src={img} alt={p[0]} /> : <Figures i={i} x={x} />}
       <span>{p[5]}</span>
     </button>
   );
@@ -157,6 +122,11 @@ function App() {
   const { scrollYProgress } = useScroll(),
     dialog = useRef(),
     pin = useRef();
+  const introMotion = {
+    initial: paused ? false : { opacity: 0, y: 32 },
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: 0.75 },
+  };
   const flat = paused || small;
   useEffect(() => {
     const update = () => {
@@ -260,15 +230,13 @@ function App() {
             <small>
               <i /> INDORE, INDIA
             </small>
-            <motion.h1
-              initial={paused ? false : { opacity: 0, y: 32 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.75 }}
-            >
+            <motion.h1 {...introMotion}>
               Manav
               <br /> Jain<b>.</b>
             </motion.h1>
-            <h2>AI & Computer Vision Engineer</h2>
+            <motion.h2 {...introMotion}>
+              AI/ML &amp; Computer Vision Engineer
+            </motion.h2>
             <p>
               Final-year B.Tech student in Computer Science
               <br className="desktop" /> Engineering at Medicaps University.
@@ -329,8 +297,9 @@ function App() {
           )}
         </section>
         <Journey />
+        <Certificates />
         <section id="Skills">
-          <small>04 / TOOLKIT</small>
+          <small>05 / TOOLKIT</small>
           <h2>
             Skills<b>.</b>
           </h2>
@@ -381,7 +350,7 @@ function App() {
           </div>
         </section>
         <section id="Contact">
-          <small>05 / CONTACT</small>
+          <small>06 / CONTACT</small>
           <h2>
             Let’s talk<b>.</b>
           </h2>

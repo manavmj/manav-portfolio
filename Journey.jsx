@@ -1,11 +1,6 @@
 import React, { useRef, useState, useEffect } from "react";
 import { ArrowRight, ArrowLeft, Download, Expand, X } from "lucide-react";
-const groups = [
-  "Professional Experience",
-  "Education",
-  "Leadership roles",
-  "Certifications",
-];
+const groups = ["Professional Experience", "Education", "Leadership roles"];
 const certificates = [
   [
     "oracle.webp",
@@ -247,20 +242,27 @@ export default function Journey() {
             </div>
           </div>
         </article>
-        <article id="certifications">
-          <h3>Certifications</h3>
-          <small>Certificate gallery</small>
-          <Gallery />
-          <Entry name="Foundations in Generative AI">IBM SkillsBuild</Entry>
-          <Entry name="Prompt Design in Vertex AI">Google Cloud</Entry>
-          <Entry
-            name="IBM Cybersecurity Analyst Professional Certificate"
-            date="In progress"
-          >
-            IBM
-          </Entry>
-        </article>
       </div>
+    </section>
+  );
+}
+
+export function Certificates() {
+  return (
+    <section id="Certificates" className="chapters">
+      <small>04 / Credentials</small>
+      <h2>
+        Certificates<b>.</b>
+      </h2>{" "}
+      <Gallery />
+      <Entry name="Foundations in Generative AI">IBM SkillsBuild</Entry>
+      <Entry name="Prompt Design in Vertex AI">Google Cloud</Entry>
+      <Entry
+        name="IBM Cybersecurity Analyst Professional Certificate"
+        date="In progress"
+      >
+        IBM
+      </Entry>
     </section>
   );
 }
